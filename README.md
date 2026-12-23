@@ -43,4 +43,4 @@ Get-FileHash -Algorithm SHA256 -LiteralPath .\AgentBridge-0.8.0-Windows-x64-Setu
 
 预期的 SHA-256 为 `0e9fdee2bc5e04a2856e8fb9e5aabe9dbc5e91a1651d1a543fc9b191ab5afb3a`。
 
-AgentBridge 是独立项目，基于 [Paseo++](https://github.com/Haohaha-11/paseo-plus-plus) 与 Ferry 的部分功能开发。相关第三方许可随应用分发。
+
