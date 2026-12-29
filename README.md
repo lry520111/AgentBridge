@@ -1,38 +1,52 @@
 # AgentBridge
 
-在同一台 Windows 电脑上，把一段编程对话带到另一款助手，继续使用原项目目录。只记得报错或某个函数名也可以找到会话，挑出需要保留的问答，再决定怎么交接。
+把一段编程对话交给另一款助手，在同一台电脑上继续使用原项目目录。可以按报错、函数名或一句需求找回历史，选好要保留的问答，再附上任务进度和下一步。
 
-**[下载 AgentBridge 0.9.0 · Windows x64 安装包](https://github.com/lry520111/AgentBridge/releases/download/v0.9.0/AgentBridge-0.9.0-Windows-x64-Setup.exe)**　·　[版本说明](https://github.com/lry520111/AgentBridge/releases/tag/v0.9.0)
+## 下载 0.10.0 测试版
 
-本仓库提供 Windows 测试版安装包和使用说明。请在 Releases 中选择 `-Setup.exe`。GitHub 自动生成的 ZIP 和 tar.gz 只包含说明文件。
+| 系统 | 处理器 | 下载 |
+| --- | --- | --- |
+| Windows | Intel 或 AMD 64 位 | [安装包 .exe](https://github.com/lry520111/AgentBridge/releases/download/v0.10.0/AgentBridge-0.10.0-Windows-x64-Setup.exe) |
+| macOS 13 及以上 | Apple 芯片（M 系列） | [应用 .zip](https://github.com/lry520111/AgentBridge/releases/download/v0.10.0/AgentBridge-0.10.0-macOS-arm64.zip) |
+| macOS 13 及以上 | Intel | [应用 .zip](https://github.com/lry520111/AgentBridge/releases/download/v0.10.0/AgentBridge-0.10.0-macOS-x64.zip) |
+| Linux 桌面 | x86_64 | [安装包 .deb](https://github.com/lry520111/AgentBridge/releases/download/v0.10.0/AgentBridge-0.10.0-Linux-x64.deb) · [便携包 .tar.gz](https://github.com/lry520111/AgentBridge/releases/download/v0.10.0/AgentBridge-0.10.0-Linux-x64.tar.gz) |
+| Linux 桌面 | ARM64 / aarch64 | [安装包 .deb](https://github.com/lry520111/AgentBridge/releases/download/v0.10.0/AgentBridge-0.10.0-Linux-arm64.deb) · [便携包 .tar.gz](https://github.com/lry520111/AgentBridge/releases/download/v0.10.0/AgentBridge-0.10.0-Linux-arm64.tar.gz) |
+
+[版本说明与 SHA-256 校验值](https://github.com/lry520111/AgentBridge/releases/tag/v0.10.0) · [历史版本](https://github.com/lry520111/AgentBridge/releases)
+
+本仓库只提供下载和使用说明。请选择上表中的应用包。GitHub 自动生成的两个 `Source code` 压缩包只含本仓库的说明文件。
+
+### 安装与兼容性
+
+- **Windows**　升级前完全退出 AgentBridge。运行安装包，按当前用户安装。安装包尚未签名。
+- **macOS**　在苹果菜单的「关于本机」里确认芯片。直接在 Mac 上解压并将 `AgentBridge.app` 移到「应用程序」。当前只有临时签名，尚未完成 Developer ID 签名、Apple 公证及 Mac 真机验收。系统可能阻止打开，请保留系统安全设置。
+- **Linux**　运行 `uname -m` 确认架构。Ubuntu、Debian 桌面可用软件安装器打开 `.deb`。在适用的系统上，安装器会为 `/opt/agentbridge/agentbridge` 注册专用 AppArmor 配置，以支持 Chromium 沙箱。便携包需完整解压并用普通用户运行 `./AgentBridge/agentbridge`，需要兼容的图形运行库与用户命名空间支持。x64 已在 Ubuntu 24.04 WSLg 下通过合成数据测试。ARM64 只核对了包内容和架构，原生桌面安装及真实客户端接续仍需验证。
+
+应用内置运行环境，无需另装 Node.js。请自行安装、登录目标工具并确认项目访问权限。Git 项目需要可用的 Git。
 
 ## 第一次迁移
 
-1. 运行安装包。应用安装到当前 Windows 用户，包含运行环境，无需另装 Node.js。安装包尚未签名，请核对下载来源和文末的校验值。升级前请先完全退出 AgentBridge。
-2. 启动后会自动发现本地对话。选工作区和来源产品，按 `Ctrl + K` 搜索标题或目录。也可用加号选择文件，或在「应用设置」调整记录目录。
-3. 选择会话，核对目录和消息范围。路径已移动或对应多个目录时请手动指定。迁移 Git 项目时请确保可以从 PATH 找到 Git。
-4. 选择目标工具。长任务建议在「任务交接」填写目标、约束、验证结果和下一步，开启「随迁移附加」并预览。交接说明会附在副本最后一条选中的用户消息末尾。
-5. 按环境检查提示操作。若需退出目标客户端，先保存工作，完全退出后点击「重新检查」。最后点击迁移，完成后可在「迁移记录」定位文件或打开目标工具。
-
-## 0.9 新用法
-
-**按内容查找**　按 `Ctrl + Shift + F` 或点「正文」，输入短语后按 Enter。点击命中摘录会定位到对应消息。如果智能精选遗漏了这段问答，可点「选入整轮」。在应用设置中可选开启 Codex 归档，原会话保持归档状态。
-
-**接续已有任务**　点击「核对上次迁移」或「迁移记录 → 核对状态」，查看两端从上次迁移以来的变化。核对不会拼接或改写历史。旧版记录缺少源摘要，导入文件和草稿只能检查文件本身。Antigravity 的新增步骤可能包含工具活动。
-
-**交给其他产品**　点击「复制 Markdown」先检查内容，再复制到其他输入框。只包含选中对话及主动附加的交接说明，不额外附上工作区路径。复制上限为 2 MiB，系统剪贴板可能保留或同步内容。
+1. 启动后自动扫描当前用户的本地记录。用 `Ctrl + K` 搜索标题或目录，用 `Ctrl + Shift + F` 搜索正文。Mac 用 `⌘ K` 和 `⌘ ⇧ F`。也可点加号选文件，或在「应用设置」更换记录目录、开启 Codex 归档。
+2. 选择会话，核对项目路径与分支。如果目录已移动，请手动绑定。点击正文搜索结果可跳到命中消息，再用「选入整轮」保留相关问答。
+3. 选择目标工具。长任务建议在「任务交接」填写目标、约束、验证结果和下一步。开启「随迁移附加」后，说明会附在副本最后一条选中的用户消息末尾。请先预览并核对敏感内容。
+4. 按环境检查提示操作。若需关闭客户端，先保存工作，完全退出后点击「重新检查」。确认后点击迁移。
+5. 在「迁移记录」定位文件、打开目标或复制恢复命令。继续工作前，可先让目标助手概括进度与待办，核对它实际读到的内容。
 
 ## 支持的工具
 
-| 工具 | 迁移方式与条件 |
+以下五款产品都可作为来源，前提是本机有可读取的对话记录。目标能力会随客户端版本、安装路径及本地存储方式而变化。
+
+| 目标 | 能带过去什么 |
 | --- | --- |
-| Codex | 创建会话副本，尝试登记到桌面历史。若未登记，可在迁移记录中复制 CLI 恢复命令。 |
-| DeepSeek Harness | Windows 0.3.0-rc.4 可直接迁入已初始化的工作区，使用默认 JSONL 存储。请先从托盘完全退出。也可单独选择导出 ZIP。 |
-| Antigravity | Windows 2.42.0 支持实验性原生历史迁移。使用默认数据目录，先登记项目并完全退出。应用运行时可选择预填草稿，核对后自行发送。 |
+| Codex | 创建独立会话副本，尝试核对历史列表。若登记未成功，可复制 `codex resume` 命令尝试恢复。Linux 通过终端继续。 |
 | Claude Code | 创建项目会话副本，通过本机 Claude Code 的 `--resume` 恢复。此版本未做客户端实测。 |
 | Gemini CLI | 生成导入文件，通过 `--session-file` 导入。重复导入会新建会话。 |
+| DeepSeek Harness | Windows 0.3.0-rc.4 可直接迁入已初始化、使用默认 JSONL 存储的工作区。请先从托盘完全退出。三个平台均可导出 ZIP，macOS 和 Linux 需在 DSH 内手动导入。 |
+| Antigravity | Windows 2.42.0 可实验性写入原生历史，需使用默认数据目录、先登记项目并完全退出。也可在应用运行时预填草稿。Mac 匹配到唯一项目后可尝试打开草稿链接。三个平台都能复制交接文本，Linux 仅支持文本交接。 |
 
-以上产品也可作为来源，前提是本机有可读取的记录。安装包不包含第三方客户端。继续工作前，需自行安装、登录目标工具并确认项目权限。版本更新可能影响兼容性。
+若目标产品未列出，可以使用「复制 Markdown」。预览后复制所选问答及主动附加的交接说明，另行粘贴到目标工具。复制上限为 2 MiB，系统剪贴板可能保留或同步内容。
+
+**接续已有任务**　点击「核对上次迁移」或「迁移记录 → 核对状态」，查看两端从上次迁移以来的变化。核对不会拼接或改写历史。旧版记录可能缺少源摘要，导入文件和草稿只能检查文件本身。Antigravity 的新增步骤可能包含工具活动。
 
 ## 数据与隐私
 
@@ -42,12 +56,12 @@
 - 脱敏规则可能遗漏敏感信息，复制或迁移前请自行核对。继续对话时目标工具可能按其设置将上下文发送给模型服务。
 - 本地迁移记录包含路径、短标题、校验摘要和时间。原生写入备份的索引及交接文件可能包含敏感信息。卸载会保留这些数据，请妥善管理。
 
-## 校验安装包
+## 校验下载文件
 
-在下载目录打开 PowerShell，运行以下命令。
+在下载目录运行对应命令，替换为实际文件名，并和[本版发布页](https://github.com/lry520111/AgentBridge/releases/tag/v0.10.0)中的同名文件校验值对照。
 
-```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\AgentBridge-0.9.0-Windows-x64-Setup.exe
-```
-
-
+| 系统 | 示例命令 |
+| --- | --- |
+| Windows PowerShell | `Get-FileHash -Algorithm SHA256 -LiteralPath .\AgentBridge-0.10.0-Windows-x64-Setup.exe` |
+| macOS | `shasum -a 256 AgentBridge-0.10.0-macOS-arm64.zip` |
+| Linux | `sha256sum AgentBridge-0.10.0-Linux-x64.deb` |
